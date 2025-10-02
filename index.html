@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-4xl font-bold text-indigo-700 mb-2">Smart Task Manager</h1>
+            <p class="text-gray-600">Manage your personal and work tasks efficiently</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Task Form -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">Add New Task</h2>
+                    <form id="taskForm">
+                        <div class="mb-4">
+                            <label for="taskTitle" class="block text-gray-700 mb-2">Task Title *</label>
+                            <input type="text" id="taskTitle" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter task title" required>
+                            <span id="titleError" class="text-red-500 text-sm hidden">Title is required</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="taskPriority" class="block text-gray-700 mb-2">Priority</label>
+                            <select id="taskPriority" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="taskDueDate" class="block text-gray-700 mb-2">Due Date</label>
+                            <input type="date" id="taskDueDate" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span id="dateError" class="text-red-500 text-sm hidden">Please enter a valid date</span>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition duration-200">
+                            <i class="fas fa-plus mr-2"></i>Add Task
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Filters -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">Filters</h2>
+                    
+                    <div class="mb-4">
+                        <label for="statusFilter" class="block text-gray-700 mb-2">Status</label>
+                        <select id="statusFilter" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">All Tasks</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="priorityFilter" class="block text-gray-700 mb-2">Priority</label>
+                        <select id="priorityFilter" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">All Priorities</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="searchInput" class="block text-gray-700 mb-2">Search</label>
+                        <input type="text" id="searchInput" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Search tasks...">
+                    </div>
+                    
+                    <button id="clearFilters" class="w-full bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition duration-200">
+                        Clear Filters
+                    </button>
+                </div>
+                
+                <!-- Task Suggestions -->
+                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">Task Suggestions</h2>
+                    <button id="loadSuggestions" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200">
+                        <i class="fas fa-lightbulb mr-2"></i>Load Suggestions
+                    </button>
+                    <div id="suggestionsContainer" class="mt-4"></div>
+                </div>
+            </div>
+            
+            <!-- Task List -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-semibold text-gray-800">Your Tasks</h2>
+                        <div class="text-sm text-gray-600">
+                            <span id="taskCount">0 tasks</span>
+                        </div>
+                    </div>
+                    
+                    <div id="taskList" class="space-y-4">
+                        <!-- Task cards will be dynamically inserted here -->
+                        <div class="text-center py-8 text-gray-500">
+                            <i class="fas fa-tasks text-4xl mb-4"></i>
+                            <p>No tasks yet. Add a task to get started!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import modules -->
+    <script type="module" src="task.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
